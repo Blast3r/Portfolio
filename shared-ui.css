@@ -736,3 +736,114 @@ html[data-theme="dark"] .build-specs :is(dt, dd) { border-bottom-color: rgba(232
 /* Masaüstü nav düğmesi telefonda nav-group ile birlikte gizli
    kalır; telefonda düğme menünün içindedir. */
 @media print { .theme-toggle { display: none !important; } }
+
+/* ============================================================
+   12. DİL SEÇİCİ (EN / DE)
+   Tema düğmesiyle aynı dil: mono, küçük, büyük harf. Etkin dil
+   tam opak, diğeri soluk; üzerine gelince mor.
+   ============================================================ */
+.lang-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.lang-switch a {
+    color: inherit;
+    text-decoration: none;
+    opacity: 0.4;
+    padding: 4px 2px;
+    transition: opacity 0.2s, color 0.2s;
+}
+.lang-switch a:hover { opacity: 1; color: var(--c-pur); }
+.lang-switch a.is-active { opacity: 1; cursor: default; }
+.lang-switch a:focus-visible { outline: 2px solid var(--c-pur); outline-offset: 2px; }
+.lang-switch .ls-sep { opacity: 0.35; }
+
+/* Masaüstü nav hücresi */
+.wireframe-nav .lang-switch.nav-item {
+    height: 100%;
+    padding: 0 16px;
+    border-left: none;
+    border-right: 1px solid var(--c-blk);
+    color: var(--c-blk);
+    font-size: 0.72rem;
+    font-weight: 400;
+}
+.wireframe-nav .lang-switch.nav-item:hover { background: transparent; color: var(--c-blk); }
+/* Çubukta yer dar olduğunda (menü düğmesinin göründüğü her
+   genişlikte) dil seçici yalnızca açılır menüde durur. */
+@media (max-width: 1260px) {
+    .wireframe-nav .lang-switch.ls-nav { display: none !important; }
+}
+/* Almanca menü etiketleri daha uzun (MEDIENKUNST, MASTERARBEIT):
+   link grubu logoya 1260px'in biraz üstünde de değiyor. Bu
+   aralıkta da menü düğmesine geçiliyor. */
+@media (min-width: 1261px) and (max-width: 1400px) {
+    html[lang="de"] .wireframe-nav .nav-group { display: none !important; }
+    html[lang="de"] .wireframe-nav .m-menu-btn {
+        display: flex;
+        height: 100%;
+        width: 60px;
+        margin-left: auto;
+    }
+    html[lang="de"] .wireframe-nav .lang-switch.ls-nav { display: none !important; }
+}
+
+/* Ana sayfa üst barı */
+.lang-switch.ls-top {
+    height: 100%;
+    padding: 0 14px;
+    color: var(--line-color);
+    border-left: 1px solid var(--line-color);
+}
+.lang-switch.ls-top a:hover { color: var(--accent-color); }
+
+/* Mobil menü satırı */
+.lang-switch.ls-menu {
+    width: 100%;
+    padding: 18px 0;
+    margin-top: 6px;
+    color: var(--c-wht);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    gap: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+}
+.lang-switch.ls-menu a { padding: 4px 6px 4px 0; }
+.m-menu .lang-switch.ls-menu + .theme-toggle.tt-menu { margin-top: 0; }
+
+@media print { .lang-switch { display: none !important; } }
+
+/* Telefonda ana sayfa üst barı: isim + logo + dil + tema tek
+   satıra sığsın. SYS.ONLINE zaten alt barda da yazıyor; tema
+   düğmesi yalnız simge olarak kalır (aria-label'ı duruyor). */
+@media (max-width: 600px) {
+    .tt-top-wrap .sys-text { display: none; }
+    .theme-toggle.tt-top { padding: 0 12px; }
+    .theme-toggle.tt-top .tt-label { display: none; }
+    .lang-switch.ls-top { padding: 0 10px; gap: 4px; font-size: 0.66rem; }
+}
+
+/* Menüdeki dil bağlantıları büyük menü satırlarının stilini
+   (1.9rem, alt çizgi, giriş animasyonu) devralmasın. */
+.m-menu .lang-switch.ls-menu a,
+.m-menu.open .lang-switch.ls-menu a {
+    display: inline;
+    padding: 4px 8px 4px 0;
+    font-size: inherit;
+    font-weight: 400;
+    letter-spacing: inherit;
+    border-bottom: none;
+    transform: none;
+    opacity: 0.45;
+    color: var(--c-wht);
+    transition: opacity 0.2s, color 0.2s;
+}
+.m-menu .lang-switch.ls-menu a.is-active,
+.m-menu.open .lang-switch.ls-menu a.is-active { opacity: 1; }
+.m-menu .lang-switch.ls-menu a:hover { color: var(--c-pur); opacity: 1; }

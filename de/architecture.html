@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Architekturprojekte</title>
+<link href="../favicon.ico" rel="icon" sizes="32x32"/>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../apple-touch-icon.png" rel="apple-touch-icon"/>
+<!-- Karanlık tema: CSS'ten önce uygula ki beyaz flaş olmasın -->
+<script>try{if(localStorage.getItem("mk-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link href="../arch-style.css" rel="stylesheet"/>
+<link href="../shared-ui.css" rel="stylesheet"/>
+<script defer="" src="../shared-ui.js"></script>
+<link href="https://melihkutsal.com/architecture.html" hreflang="en" rel="alternate"/>
+<link href="https://melihkutsal.com/de/architecture.html" hreflang="de" rel="alternate"/>
+<link href="https://melihkutsal.com/architecture.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<div class="page-transition-overlay origin-left bg-black"></div>
+<nav class="wireframe-nav">
+<a class="nav-item brand" href="cv.html">
+<span class="nav-text">Melih G. Kutsal</span>
+<span class="nav-sub">[CV]</span>
+</a>
+<a class="logo-link dynamic-logo-container" href="index.html">
+<svg class="dynamic-logo-svg" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<g class="triangle-group">
+<polygon class="triangle triangle-1" points="50,15 70,50 30,50"></polygon>
+<polygon class="triangle triangle-2" points="30,50 50,85 10,85"></polygon>
+<polygon class="triangle triangle-3" points="70,50 90,85 50,85"></polygon>
+</g>
+</svg>
+<span class="nav-logo-text" style="display: none;">Odyssey</span>
+</a>
+<div class="nav-group">
+<a class="nav-item nav-arch active" href="architecture.html">Architektur</a>
+<a class="nav-item nav-media" href="media-art.html">Medienkunst</a>
+<a class="nav-item" href="thesis.html">Masterarbeit</a>
+<a class="nav-item nav-articles" href="https://parametric-architecture.com/author/holymelee/" target="_blank">Artikel</a>
+</div>
+</nav>
+<main class="composition-canvas">
+<div class="ornament tri-1 border-black"></div>
+<div class="ornament tri-2 bg-purple"></div>
+<div class="ornament tri-3 bg-black"></div>
+<a class="project-block p1 bg-purple" href="Project_1.html">
+<img alt="Projekt 1" class="project-img" src="../Images/ArchProject_1/final-render.jpg"/>
+<span class="p-num">01</span>
+<span class="p-name">Crystal</span>
+<span class="p-sub">2021 · Projekt einer Marskolonie</span>
+</a>
+<a class="project-block p2 bg-black" href="Project_2.html">
+<img alt="Projekt 2" class="project-img" src="../Images/ArchProject_2/Kapak.jpg"/>
+<span class="p-num">02</span>
+<span class="p-name">Tri-Morph</span>
+<span class="p-sub">2025 · Wissenschaftliche Forschung · Bauhaus Weimar</span>
+</a>
+<a class="project-block p3 bg-white text-black" href="Project_3.html">
+<img alt="Projekt 3" class="project-img" src="../Images/ArchProject_3/odysseykapak.jpg"/>
+<span class="p-num border-black">03</span>
+<span class="p-name">Odyssey</span>
+<span class="p-sub">2020 · Gemeinschaftszentrum · WA 35th Winner</span>
+</a>
+<a class="project-block p4 bg-purple" href="Project_4.html">
+<img alt="Projekt 4" class="project-img" src="../Images/ArchProject_4/kairakapak.jpg"/>
+<span class="p-num">04</span>
+<span class="p-name">Kaira Loroo</span>
+<span class="p-sub">2021 · Gemeinschaftszentrum für Frauen · Wettbewerb</span>
+</a>
+<a class="project-block p5 bg-black" href="Project_5.html">
+<img alt="Projekt 5" class="project-img" src="../Images/ArchProject_5/Kapak.jpg"/>
+<span class="p-num">05</span>
+<span class="p-name">Maruf'22</span>
+<span class="p-sub">2022 · Marmara Urban Forum · AURA Istanbul</span>
+</a>
+<a class="project-block p6 bg-white text-black" href="Project_6.html">
+<img alt="Projekt 6" class="project-img" src="../Images/ArchProject_6/Kapak2.jpg"/>
+<span class="p-num border-black">06</span>
+<span class="p-name">AURA Istanbul</span>
+<span class="p-sub">2021 · Forschung zu interaktivem Spiel · AURA</span>
+</a>
+<a class="project-block p7 bg-purple" href="Project_7.html">
+<img alt="Projekt 7" class="project-img" src="../Images/ArchProject_7/Revit_Page_03.jpg"/>
+<span class="p-num">07</span>
+<span class="p-name">Weitere Arbeiten</span>
+<span class="p-sub">Verschiedene Jahre · Technische Forschung &amp; Praxis</span>
+</a>
+</main>
+<script>
+        window.addEventListener('load', () => {
+            const overlay = document.querySelector('.page-transition-overlay');
+            if(overlay) {
+                setTimeout(() => {
+                    if (overlay.classList.contains('origin-top') || overlay.classList.contains('origin-bottom')) {
+                        overlay.classList.add('reveal-y');
+                    } else {
+                        overlay.classList.add('reveal-x');
+                    }
+                }, 50);
+            }
+        });
+
+        const transitionLinks = document.querySelectorAll('a:not([target="_blank"])');
+
+        transitionLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                const targetUrl = this.getAttribute('href');
+                if (!targetUrl || targetUrl === '#') return;
+
+                e.preventDefault(); 
+                
+                if (this.classList.contains('project-block')) {
+                    this.classList.add('expanding');
+                    setTimeout(() => {
+                        window.location.href = targetUrl;
+                    }, window.__transitionDelay());
+                    return; 
+                }
+
+                const overlay = document.querySelector('.page-transition-overlay');
+                if (overlay) {
+                    overlay.className = 'page-transition-overlay bg-black';
+                    
+                    if (targetUrl.includes('thesis')) {
+                        overlay.classList.add('origin-right', 'reveal-x');
+                        setTimeout(() => overlay.classList.replace('reveal-x', 'cover-x'), 10);
+                    }
+                    else if (targetUrl.includes('cv.html')) {
+                        overlay.classList.add('origin-bottom', 'reveal-y');
+                        setTimeout(() => overlay.classList.replace('reveal-y', 'cover-y'), 10);
+                    } 
+                    else if (targetUrl.includes('index.html')) {
+                        overlay.classList.add('origin-top', 'reveal-y');
+                        setTimeout(() => overlay.classList.replace('reveal-y', 'cover-y'), 10);
+                    } 
+                    else if (targetUrl.includes('architecture') || targetUrl.includes('Project_')) {
+                        overlay.classList.add('origin-left', 'reveal-x');
+                        setTimeout(() => overlay.classList.replace('reveal-x', 'cover-x'), 10);
+                    } 
+                    else if (targetUrl.includes('media') || targetUrl.includes('project')) {
+                        overlay.classList.add('origin-right', 'reveal-x');
+                        setTimeout(() => overlay.classList.replace('reveal-x', 'cover-x'), 10);
+                    }
+                }
+
+                setTimeout(() => {
+                    window.location.href = targetUrl;
+                }, window.__transitionDelay());
+            });
+        });
+        window.addEventListener('pageshow', function(event) {
+    if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+        const overlay = document.querySelector('.page-transition-overlay');
+        if (overlay) {
+            overlay.classList.remove('cover-x', 'cover-y');
+            if (overlay.classList.contains('origin-top') || overlay.classList.contains('origin-bottom')) {
+                overlay.classList.add('reveal-y');
+            } else {
+                overlay.classList.add('reveal-x');
+            }
+        }
+        
+        const expandedElements = document.querySelectorAll('.expanding');
+        expandedElements.forEach(el => el.classList.remove('expanding'));
+    }
+});
+
+
+    </script>
+</body>
+</html>

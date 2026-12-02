@@ -13,6 +13,21 @@
     'use strict';
 
     var isTouch = window.matchMedia('(hover: none)').matches;
+
+    /* Dil: /de/ altındaki sayfalarda <html lang="de">. Script'in
+       ürettiği etiketler (menü, tema düğmesi, lightbox ipucu) buna
+       göre seçilir. */
+    var LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase() === 'de' ? 'de' : 'en';
+    var T = {
+        en: { home: 'Home', menu: 'Menu', dark: 'Dark', light: 'Light',
+              toDark: 'Switch to dark mode', toLight: 'Switch to light mode',
+              darkT: 'Dark mode', lightT: 'Light mode',
+              hint: '← → browse · ESC close', lang: 'Language' },
+        de: { home: 'Startseite', menu: 'Menü', dark: 'Dunkel', light: 'Hell',
+              toDark: 'Zum dunklen Modus wechseln', toLight: 'Zum hellen Modus wechseln',
+              darkT: 'Dunkler Modus', lightT: 'Heller Modus',
+              hint: '← → blättern · ESC schließen', lang: 'Sprache' }
+    }[LANG];
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     /* ---------- 1. MOBİL MENÜ ---------- */
@@ -27,7 +42,7 @@
         var btn = document.createElement('button');
         btn.className = 'm-menu-btn';
         btn.type = 'button';
-        btn.setAttribute('aria-label', 'Menu');
+        btn.setAttribute('aria-label', T.menu);
         btn.setAttribute('aria-expanded', 'false');
         btn.innerHTML = '<span></span><span></span><span></span>';
         nav.appendChild(btn);
@@ -53,12 +68,12 @@
             var bhref = brand.getAttribute('href');
             var bt = brand.querySelector('.nav-sub');
             var btext = bt ? bt.textContent.replace(/[\[\]]/g, '').trim() : 'CV';
-            if (bhref === 'index.html' || /^index$/i.test(btext)) btext = 'Home';
+            if (bhref === 'index.html' || /^index$/i.test(btext)) btext = T.home;
             links.push({ href: bhref, text: btext, blank: false });
         }
         // Ana sayfa her zaman erişilebilir olsun
         if (here !== 'index.html') {
-            links.push({ href: 'index.html', text: 'Home', blank: false });
+            links.push({ href: 'index.html', text: T.home, blank: false });
         }
 
         // Aynı hedefi iki kez listeleme (CV sayfasında marka da
@@ -125,7 +140,7 @@
         if (!lightbox.querySelector('.lightbox-hint') && imgs.length > 1) {
             var hint = document.createElement('div');
             hint.className = 'lightbox-hint';
-            hint.textContent = '← → gezin · ESC kapat';
+            hint.textContent = T.hint;
             lightbox.appendChild(hint);
         }
 
@@ -234,10 +249,10 @@
         var dark = isDark();
         Array.prototype.forEach.call(document.querySelectorAll('.theme-toggle'), function (b) {
             b.setAttribute('aria-pressed', dark ? 'true' : 'false');
-            b.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
-            b.title = dark ? 'Light mode' : 'Dark mode';
+            b.setAttribute('aria-label', dark ? T.toLight : T.toDark);
+            b.title = dark ? T.lightT : T.darkT;
             var l = b.querySelector('.tt-label');
-            if (l) l.textContent = dark ? 'Light' : 'Dark';
+            if (l) l.textContent = dark ? T.light : T.dark;
         });
     }
 
@@ -286,10 +301,70 @@
         syncThemeToggles();
     }
 
-    /* ---------- 7. BAŞLAT ---------- */
+    /* ---------- 7. DİL SEÇİCİ (EN / DE) ----------
+       İngilizce sayfalar kökte, Almanca karşılıkları /de/ altında
+       aynı dosya adıyla duruyor. Düğme her zaman bulunulan sayfanın
+       öteki dildeki karşılığına gider. Seçim hatırlanır ama otomatik
+       yönlendirme yapılmaz (arama motorları her iki dili de görsün). */
+    function counterpartHref() {
+        var here = location.pathname.split('/').pop() || 'index.html';
+        return (LANG === 'de' ? '../' : 'de/') + here + location.hash;
+    }
+
+    function makeLangSwitch(extra) {
+        var wrap = document.createElement('div');
+        wrap.className = 'lang-switch ' + (extra || '');
+        wrap.setAttribute('role', 'group');
+        wrap.setAttribute('aria-label', T.lang);
+        var other = counterpartHref();
+        ['en', 'de'].forEach(function (code, i) {
+            if (i) {
+                var sep = document.createElement('span');
+                sep.className = 'ls-sep';
+                sep.setAttribute('aria-hidden', 'true');
+                sep.textContent = '/';
+                wrap.appendChild(sep);
+            }
+            var a = document.createElement('a');
+            a.textContent = code.toUpperCase();
+            a.setAttribute('hreflang', code);
+            a.setAttribute('lang', code);
+            a.title = code === 'de' ? 'Deutsch' : 'English';
+            if (code === LANG) {
+                a.className = 'is-active';
+                a.setAttribute('aria-current', 'true');
+            } else {
+                a.href = other;
+                a.addEventListener('click', function () {
+                    try { localStorage.setItem('mk-lang', code); } catch (e) {}
+                });
+            }
+            wrap.appendChild(a);
+        });
+        return wrap;
+    }
+
+    function buildLangSwitch() {
+        if (document.querySelector('.lang-switch')) return;
+        // Masaüstü nav: isim hücresi ile tema düğmesi arasına
+        var brand = document.querySelector('.wireframe-nav .brand');
+        if (brand) brand.parentNode.insertBefore(makeLangSwitch('nav-item ls-nav'), brand.nextSibling);
+        // Mobil menü: tema düğmesinin hemen üstüne
+        var menu = document.querySelector('.m-menu');
+        if (menu) {
+            var tt = menu.querySelector('.theme-toggle') || menu.querySelector('.m-menu-foot');
+            menu.insertBefore(makeLangSwitch('ls-menu'), tt);
+        }
+        // Ana sayfa üst barı: tema düğmesinin solu
+        var wrap = document.querySelector('.tt-top-wrap');
+        if (wrap) wrap.insertBefore(makeLangSwitch('ls-top'), wrap.querySelector('.theme-toggle'));
+    }
+
+    /* ---------- 8. BAŞLAT ---------- */
     function init() {
         buildMobileMenu();
         buildThemeToggle();
+        buildLangSwitch();
         enhanceLightbox();
         lazifyImages();
         readProgress();

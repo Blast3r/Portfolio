@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Masterarbeit – Psychorhythmische Analyse des öffentlichen Raums</title>
+<link href="../favicon.ico" rel="icon" sizes="32x32"/>
+<link href="../favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="../apple-touch-icon.png" rel="apple-touch-icon"/>
+<!-- Karanlık tema: CSS'ten önce uygula ki beyaz flaş olmasın -->
+<script>try{if(localStorage.getItem("mk-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+<link href="../thesis-style.css" rel="stylesheet"/>
+<link href="../shared-ui.css" rel="stylesheet"/>
+<script defer="" src="../shared-ui.js"></script>
+<link href="https://melihkutsal.com/thesis.html" hreflang="en" rel="alternate"/>
+<link href="https://melihkutsal.com/de/thesis.html" hreflang="de" rel="alternate"/>
+<link href="https://melihkutsal.com/thesis.html" hreflang="x-default" rel="alternate"/>
+</head>
+<body>
+<div class="page-transition-overlay origin-right bg-purple"></div>
+<nav class="wireframe-nav">
+<a class="nav-item brand" href="cv.html">
+<span class="nav-text">Melih G. Kutsal</span>
+<span class="nav-sub">[CV]</span>
+</a>
+<a class="logo-link dynamic-logo-container" href="index.html">
+<svg class="dynamic-logo-svg" viewbox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+<g class="triangle-group">
+<polygon class="triangle triangle-1" points="50,15 70,50 30,50"></polygon>
+<polygon class="triangle triangle-2" points="30,50 50,85 10,85"></polygon>
+<polygon class="triangle triangle-3" points="70,50 90,85 50,85"></polygon>
+</g>
+</svg>
+</a>
+<div class="nav-group">
+<a class="nav-item" href="architecture.html">Architektur</a>
+<a class="nav-item" href="media-art.html">Medienkunst</a>
+<a class="nav-item active" href="thesis.html">Masterarbeit</a>
+<a class="nav-item" href="https://parametric-architecture.com/author/holymelee/" target="_blank">Artikel</a>
+</div>
+</nav>
+<main class="thesis-layout">
+<!-- =====================================================
+             KAPAK
+             ===================================================== -->
+<header class="thesis-hero">
+<div class="hero-tag">MASTERARBEIT / MEDIENARCHITEKTUR</div>
+<h1 class="thesis-title">Psychorhythmische Analyse des öffentlichen Raums</h1>
+<p class="thesis-subtitle">Plug-in-Elemente für Stadtmobiliar – eine Untersuchung darüber, wie der öffentliche Raum die Rhythmen schreibt, in denen wir leben, und der Versuch, einen davon von innen heraus zu verändern.</p>
+<dl class="thesis-meta">
+<div class="meta-pair">
+<dt>INSTITUTION</dt>
+<dd>Bauhaus-Universität Weimar<br/>Fakultät Architektur und Urbanistik</dd>
+</div>
+<div class="meta-pair">
+<dt>STUDIENGANG</dt>
+<dd>International Media Architecture Master (IMAMs)</dd>
+</div>
+<div class="meta-pair">
+<dt>EINGEREICHT</dt>
+<dd>Sommersemester 2026<br/>Weimar, 31.08.2026</dd>
+</div>
+<div class="meta-pair">
+<dt>GUTACHTER</dt>
+<dd>Prof. Dr. Frank Eckardt<br/>Prof. Mark Shepard<br/>Dipl. Medienkünstler Hannes Waldschütz</dd>
+</div>
+</dl>
+</header>
+<div class="thesis-body">
+<!-- İçindekiler: masaüstünde yanda sabit durur -->
+<aside class="thesis-toc">
+<span class="toc-label">INHALT</span>
+<ol>
+<li><a href="#abstract">Abstract</a></li>
+<li><a href="#question">Forschungsfragen</a></li>
+<li><a href="#context">Raum als Apparat</a></li>
+<li><a href="#method">Methode</a></li>
+<li><a href="#cases">Fallstudien</a></li>
+<li><a href="#analysis">Psychorhythmische Analyse</a></li>
+<li><a href="#bench">Die Plug-in-Bank</a></li>
+<li><a href="#findings">Erprobung &amp; Ergebnisse</a></li>
+<li><a href="#conclusion">Fazit</a></li>
+</ol>
+<a class="toc-download" href="../MelihKutsal-MasterThesis-2026.pdf" rel="noopener" target="_blank">↓ VOLLSTÄNDIGES PDF</a>
+</aside>
+<div class="thesis-content">
+<!-- ============ 01 ABSTRACT ============ -->
+<section class="t-section" id="abstract">
+<h2><span class="t-num">01</span> Abstract</h2>
+<div class="t-lead">
+<p>Diese Arbeit untersucht, wie öffentliche Räume als Orte ideologischer Kontrolle wirken: als mechanische Apparate, die durch standardisierte, affirmative Gestaltungssprachen „erwünschte Bürger“ hervorbringen. Sie vertritt die These, dass zeitgenössische Stadtgestaltung und Architektur die systemische Ordnung verstärken, indem sie echtes räumliches Schaffen durch schematische, vorab genehmigte Rahmenwerke ersetzen.</p>
+</div>
+<p>Um dieser Situation zu begegnen, schlägt die Arbeit die <strong>psychorhythmische Analyse</strong> vor: einen theoretischen Rahmen, der das Spiel nicht als Ornament, sondern als anthropologische Sprache begreift – und als räumliche Gegenmaßnahme, die Chaos, Begegnung und Gelegenheit in ansonsten kuratierte Umgebungen einbringen kann.</p>
+<p>Die Untersuchung betrachtet die strukturelle Rolle des Spiels in drei unterschiedlichen Medien: Jacques Tatis Film <em>Mon Oncle</em>, die Malerei der Gruppe Section d'Or sowie Constant Nieuwenhuys' architektonische Vision <em>New Babylon</em>, gelesen zusammen mit Cedric Prices <em>Fun Palace</em>. Um die Theorie in der Praxis zu erproben, wurde ein Prototyp aus Plug-in-Erweiterungen für öffentliche Sitzbänke entwickelt – ein alltägliches, unkuratiertes städtisches Element.</p>
+<figure class="t-figure t-figure-portrait">
+<img alt="Psychorhythmische Collage" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/collage.jpg"/>
+<figcaption>Psychorhythmische Collage. Das Bild ist in die Tiefe gestaffelt: Verfassung am Rand, Auferlegung an der inneren Linie, Verweigerung im Zentrum.</figcaption>
+</figure>
+</section>
+<!-- ============ 02 SORULAR ============ -->
+<section class="t-section" id="question">
+<h2><span class="t-num">02</span> Forschungsfragen</h2>
+<blockquote class="t-quote">Wie lassen sich bestehende öffentliche Räume hacken und in Orte der Begegnung und der Gelegenheit verwandeln, statt Räume betäubender Bequemlichkeit zu bleiben, die erwünschte Bürger hervorbringen?</blockquote>
+<p>Und wie lässt sich das Phänomen des Spiels – nicht als dekoratives Element, sondern als sprachlicher Gestaltungsansatz – nutzen, um unkuratierte Räume zu schaffen, die dem Chaos statt der Ordnung Raum lassen?</p>
+<ul class="t-list">
+<li>Was ist das Wesen des Spiels, und wie funktioniert es im Rahmen der Linguistik?</li>
+<li>Inwiefern wirkt der öffentliche Raum als Ort der Produktion statt als gemeinsamer öffentlicher Bereich?</li>
+<li>Inwiefern sind architektonische Elemente Spielzeuge?</li>
+<li>Was ist psychorhythmische Analyse?</li>
+</ul>
+</section>
+<!-- ============ 03 BAĞLAM ============ -->
+<section class="t-section" id="context">
+<h2><span class="t-num">03</span> Raum als Apparat</h2>
+<p>Der öffentliche Raum hat nie wirklich der Allgemeinheit gehört. Er dient vielmehr als Instrument für die Ideologien und Interessen herrschender Autoritäten – staatlicher Strukturen, Lobbyisten, privater Unternehmen und ebenso politischer und religiöser Bewegungen mit vergleichbarem Einfluss auf das zivile Leben. Diese Macht wird über gesetzliche Veränderungen oder pseudolegale Rahmenwerke ausgeübt, die zivile Architektur, gesellschaftliche Normen und das Wesen des Alltags selbst neu ordnen.</p>
+<p>Der öffentliche Raum ist ein Ort gesellschaftlicher Produktion. Er funktioniert ähnlich wie eine Fabrik, in der die Elemente unserer Umgebung – die räumliche Sprache, die festgelegten Funktionen, die greifbaren Schwellen – die Rhythmen des Alltags orchestrieren. Diese Rhythmen verfestigen sich zu Gewohnheiten, Gewohnheiten zu Kultur, und diese liefert wiederum einen sich selbst rechtfertigenden Rahmen für den Status quo.</p>
+<p>In diesem Zusammenhang haben Architektur und Stadtplanung echtes Schaffen zunehmend zugunsten auswendig gelernter Ansätze aufgegeben. Wer nach vorab genehmigten, schematischen Richtlinien entwirft, baut nicht bloß; er verstärkt die systemische Ordnung. Folglich werden selbst Interventionen wie Kunst im öffentlichen Raum oder Installationen zu Brotkrumen – oberflächlichen Apparaten gegen Entfremdung, die die Öffentlichkeit beschwichtigen und zugleich die tiefere, mechanische Kontrolle verschleiern, die der Gestaltungssprache selbst innewohnt.</p>
+</section>
+<!-- ============ 04 YÖNTEM ============ -->
+<section class="t-section" id="method">
+<h2><span class="t-num">04</span> Methode</h2>
+<p>Die Forschung gründet auf einer anthropologischen Lesart des Spiels, entwickelt in intensiver Auseinandersetzung mit dem Werk zweier zeitgenössischer New-Media-Künstler. Beide zeigen, wie einfache, niedrigschwellige Interaktionen ganze Situationen der Entdeckung erzeugen können – diese Beobachtung bildet den konzeptionellen Ausgangspunkt der Arbeit.</p>
+<div class="t-figure-grid">
+<figure class="t-figure">
+<img alt="Refik Anadol, Alkazar Ruyasi, 2021" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/anadol.jpg"/>
+<figcaption>Refik Anadol, Alkazar Rüyası, 2021. Partikelsimulationen, die auf die Geschwindigkeit der Bewegungen von Menschen reagieren. Quelle: Aynen Dergi</figcaption>
+</figure>
+<figure class="t-figure">
+<img alt="Jen Lewin, Chandelier Harp, 2012" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/lewin.jpg"/>
+<figcaption>Jen Lewin, Chandelier Harp, 2012. Niedervolt-Laser, die von einem hängenden Kronleuchter projiziert werden; wer einen Strahl kreuzt, erzeugt einen Ton.</figcaption>
+</figure>
+</div>
+<p>In Anadols Installation reagierten die Partikel je nach physikalischen Gesetzen schnell oder langsam – ähnlich wie Schnee, den man über den Boden kickt. Da ich die Arbeit selbst erlebt habe, konnte ich beobachten, wie sie spontanes, in der Kindheit verwurzeltes Spiel hervorlockte: Menschen machten Schneeengel, begannen improvisierte Fußballspiele oder versuchten, die größtmögliche Partikelexplosion auszulösen. Deutlich wurde ein zweistufiger Prozess: Zuerst mussten die Menschen den Raum verstehen und wie er auf sie reagierte, und erst dann begannen sie, ihn spielerisch zu entdecken.</p>
+<p>Lewins Praxis bietet ein analogeres Gegenstück. Installiert in öffentlichen Außenräumen, durch die sich Menschen im Alltag weitgehend auf Autopilot bewegen, unterbricht ein zufälliger Auslöser diesen unbewussten Zustand und versetzt sie in eine gesteigerte Wahrnehmung ihrer Umgebung – die selbst wiederum Auslöser für weitere Entdeckungen ist.</p>
+<p>Zusammengenommen legen diese Arbeiten nahe, dass Spiel nicht bloß Freizeit ist, sondern eine anthropologische Form der Kommunikation, vergleichbar mit der Sprache selbst. So betrachtet funktionieren Medieninstallationen im öffentlichen Raum zugleich als Spielzeuge und als architektonische Elemente.</p>
+</section>
+<!-- ============ 05 ÖRNEK İNCELEMELER ============ -->
+<section class="t-section" id="cases">
+<h2><span class="t-num">05</span> Fallstudien</h2>
+<p>Drei Werke aus drei verschiedenen Medien wurden ausgewählt, um zu zeigen, dass die Idee des Spiels in jedem dieser Medien ein Kernelement ist und dass die Medien wiederum über die Idee der Linguistik miteinander verbunden sind.</p>
+<article class="t-case">
+<img alt="Monsieur Hulots Haus in Mon Oncle" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/case-monocle.jpg"/>
+<div class="case-text">
+<h3>Mon Oncle</h3>
+<span class="case-meta">Jacques Tati · 1958 · Film</span>
+<p>Eine Kritik nicht nur an der modernen Architektur, sondern an der Idee der Moderne selbst. Der Film verspottet diese Ideologie, indem er seine Kritik <em>im Raum selbst</em> verortet, statt sie auf Situationen oder Dialoge zu beschränken. Deshalb dient er hier dazu, den Raum sowohl als Apparat als auch als Medium zu diskutieren – die choreografierte Geometrie der Villa Arpel gegenüber dem windschiefen, unlesbaren Wildwuchs von Monsieur Hulots Haus.</p>
+</div>
+</article>
+<article class="t-case reverse">
+<img alt="Jean Metzinger, La Femme au Cheval, 1911-12" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/case-sectiondor.jpg"/>
+<div class="case-text">
+<h3>Section d'Or</h3>
+<span class="case-meta">Kubismus &amp; Orphismus · 1912 · Malerei</span>
+<p>Die Gruppe verband den Kubismus mit dem Orphismus, der die fragmentierte, vielperspektivische Struktur des Kubismus beibehielt, aber Farbe und Licht in den Vordergrund stellte – eine gesteigerte Farbigkeit, die dem Fauvismus entlehnt war (<em>fauve</em>, „wildes Tier“). Die Palette ist bewusst aggressiv gewählt, um Emotionen zu vermitteln statt Wirklichkeit abzubilden. Das Zusammenhalten beider Tendenzen erzeugt zwei Erzählebenen: das Sujet, das der Künstler teilt, und eine Metaebene, auf der der Stil selbst zum Dialog zwischen Struktur und Chaos wird.</p>
+</div>
+</article>
+<article class="t-case">
+<img alt="Constant Nieuwenhuys, New Babylon" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/case-newbabylon.jpg"/>
+<div class="case-text">
+<h3>New Babylon &amp; Fun Palace</h3>
+<span class="case-meta">Constant Nieuwenhuys · Cedric Price · Architektur</span>
+<p>New Babylon nähert sich dem Spiel über Polyrhythmik – die gleichzeitige Überlagerung verschiedener, scheinbar chaotischer Rhythmen – und erzeugt Begegnung, indem es Elemente schafft statt Situationen zu inszenieren. Zusammen mit Prices Fun Palace gelesen, werden beide kritisch betrachtet: Beide erkannten die Entfremdung richtig und wandten sich dem Spiel als Heilmittel zu, behandelten es jedoch als <em>zu inszenierendes Ereignis</em> statt als psychologischen Rhythmus. Damit schlug jeder einen neuen Kreis innerhalb des bestehenden vor, statt den bereits vorhandenen Kreis zu deuten.</p>
+</div>
+</article>
+</section>
+<!-- ============ 06 PSİKO-RİTMİK ANALİZ ============ -->
+<section class="t-section" id="analysis">
+<h2><span class="t-num">06</span> Psychorhythmische Analyse</h2>
+<p>Architektur ist das Spielzeug des Zauberkreises, den wir Zivilisation nennen: Sie repräsentiert Ideen und bestimmt die Handlungen, die innerhalb des Spiels möglich sind; sie kuratiert unsere Bewegung und formt durch diese Kuratierung unsere Gewohnheiten. Lefebvre argumentiert in der <em>Rhythmanalyse</em>, dass die Handlungen des Alltags den Rhythmus dieses Lebens bestimmen. Ich möchte Folgendes ergänzen: Die alltägliche Sprache, mit der wir in unserer Umgebung ständig interagieren, bestimmt nicht nur unsere Rhythmen, sondern auch unsere Gewohnheiten, unser Verhalten und letztlich unsere Persönlichkeit.</p>
+<p>Wenn wir gehen, sind die Wege bereits für uns festgelegt. Wenn wir einen Kaffee kaufen, ist bereits entschieden, wo wir sitzen dürfen. Wenn wir Rad fahren oder laufen, sind die Strecken vorgezeichnet. Keine dieser Festlegungen ist an sich ein Problem. Schwierig wird es, wenn alles in unserem Leben bereits definiert und etikettiert ist: Das Ergebnis ist ein Mangel an Ereignis – und Redundanz erzeugt Monotonie.</p>
+<p>Es gibt jedoch Strukturen, die dies unterbrechen. Jede erzeugt eine andere rhythmische Wirkung, weil sie im Verhältnis zur umgebenden Architektursprache unorthodox ist. Entscheidend ist, dass diese Wirkung nicht auf die Nutzer dieser Gebäude beschränkt bleibt; sie erreicht auch die gewöhnlichen Passanten, die lediglich denselben Weg teilen. Ein Gebäude, das die Sprache der Straße unterbricht, unterbricht sie für alle, die vorbeigehen – auch für jene, die nie gewählt haben, ihm zu begegnen. Es verlangt keine Teilnahme. Es verändert den Rhythmus eines Weges, den die Menschen ohnehin gingen.</p>
+<div class="t-figure-grid">
+<figure class="t-figure">
+<img alt="Hundertwasserhaus, Wien" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/hundertwasser.jpg"/>
+<figcaption>Hundertwasserhaus, Wien, entworfen von Friedensreich Hundertwasser mit Josef Krawina und Peter Pelikan, 1983–1985.</figcaption>
+</figure>
+<figure class="t-figure">
+<img alt="Collage House, S+PS Architects, Navi Mumbai" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/collagehouse.jpg"/>
+<figcaption>Collage House, S+PS Architects, Navi Mumbai, 2015. Eine Fassade aus Türen, Fenstern und Säulen, die aus abgerissenen Gebäuden geborgen wurden.</figcaption>
+</figure>
+</div>
+<p>Genau das meint psychorhythmische Analyse: eine Beschreibung dessen, wie architektonische Elemente rhythmische Wirkungen auf unsere emotionale und psychische Gesundheit ausüben und wie sich diese Wirkungen zu Gewohnheit, Verhalten und Persona verdichten. Statt einen neuen Kreis vorzuschlagen, in dem Spiel stattfinden könnte, geht es darum, an den Spielzeugen zu arbeiten, die der bestehende Kreis bereits enthält, und – Element für Element – den Rhythmus zu verändern, den diese Spielzeuge derzeit schreiben.</p>
+</section>
+<!-- ============ 07 PROTOTİP ============ -->
+<section class="t-section" id="bench">
+<h2><span class="t-num">07</span> Die Plug-in-Bank</h2>
+<p>Wenn die Elemente des öffentlichen Raums und ihre Gestaltungssprache als Richtschnur unseres Handelns dienen, dann ist der direkteste Weg, die Theorie zu prüfen, am bereits vorhandenen Stadtmobiliar anzusetzen und zu fragen, wie es angepasst – oder gehackt – werden könnte. Die Argumentation stützt sich auf zwei Gedanken aus Don Normans <em>The Design of Everyday Things</em>: die Unterscheidung zwischen bewusstem und unbewusstem Handeln sowie das, was Norman opportunistisches Handeln nennt.</p>
+<p>Die Veränderung muss ausreichen, um Aufmerksamkeit zu wecken und Neugier zu provozieren – und nicht mehr. Zwischen dem Auslösen von Neugier und dem Erzeugen von Unbehagen liegt ein schmaler Grat. Ist die Veränderung aggressiv, wird das Objekt zu einer Installation, die man betrachtet, statt zu einem Möbel, das man benutzt. Der Entwurf muss daher radikal genug sein, um die Beteiligten in aktives Handeln zu versetzen, und vertraut genug, dass niemand zögert, ihn zu berühren.</p>
+<h3 class="t-sub">Ort und Objekt</h3>
+<p>Testort war die Freifläche hinter dem Hauptgebäude der Bauhaus-Universität Weimar, vor dem Atelier. Dort stehen drei Bänke desselben gängigen kommunalen Typs: verwitterte Holzlatten auf einem verzinkten Stahlgestell, 120 cm lang und 45 cm hoch, wovon 5 cm auf das Holz entfallen.</p>
+<p>Die Gewöhnlichkeit dieses Objekts ist für die Wahl nicht nebensächlich, sie ist ihr Grund. Wenn geprüft werden soll, ob ein bestehendes Element des öffentlichen Raums so verändert werden kann, dass eine Person von passiver zu aktiver Teilnahme übergeht, dann ist der richtige Testfall kein interessantes, sondern ein unsichtbares Objekt. Eine Bank, die bereits Aufmerksamkeit auf sich zieht, würde nichts beweisen.</p>
+<figure class="t-figure t-figure-wide">
+<img alt="Die gewählte Bank hinter dem Hauptgebäude der Bauhaus-Universität Weimar" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/site-bench.jpg"/>
+<figcaption>Gewählter Ort und Bank hinter dem Hauptgebäude der Bauhaus-Universität Weimar.</figcaption>
+</figure>
+<h3 class="t-sub">Die modulare Grammatik</h3>
+<p>Die Maße der Bank bestimmten die Maße alles Weiteren. Da das Holz 5 cm der insgesamt 45 cm ausmacht, liegt die Unterseite der Sitzfläche bei 40 cm – und diese Zahl wurde zur bestimmenden Einheit des gesamten Systems. Statt mit einer Form zu beginnen und sie an den Ort anzupassen, gab der Ort das Modul vor.</p>
+<p>Der Entwurf erforderte eine Sprache aus Teilen statt eines einzelnen gestalteten Objekts. Daraus entstand eine <strong>Tetris-Sprache</strong>: eine Familie von Modulen, deren Grundrissgeometrie von Tetromino-Formen abgeleitet ist, sodass unterschiedlich geformte Teile ein gemeinsames Raster von 40 × 40 cm teilen und sich in zahlreichen Konfigurationen kombinieren lassen. Jedes Modul trifft in jeder Ausrichtung auf Höhe der Bank auf diese. Nicht ein einzelnes Modul, sondern die Zeichnung dieses Vokabulars bildet den Entwurf – die Teile sind keine Sammlung von Objekten, sondern ein System zur Erzeugung von Anordnungen.</p>
+<div class="t-figure-grid">
+<figure class="t-figure">
+<img alt="Modulvokabular: axonometrische Module mit ihren Tetromino-Grundflächen" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/module-vocabulary.png"/>
+<figcaption>Modulvokabular: jedes Modul axonometrisch dargestellt, neben seiner Tetromino-Grundfläche.</figcaption>
+</figure>
+<figure class="t-figure">
+<img alt="Drei verschiedene Anordnungen aus demselben Satz von Teilen" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/variations.png"/>
+<figcaption>Verschiedene Varianten aus demselben Satz von Teilen.</figcaption>
+</figure>
+</div>
+<h3 class="t-sub">Verbindung und Bewegung</h3>
+<p>Der erste Verbindungsversuch nutzte eine direkt in die 16-mm-MDF-Platte gefräste Schiene. Er scheiterte: Das Material beiderseits der Nut war zu dünn, und die Faser gab unter Last nach. Das Scheitern lag am Material, nicht am Prinzip – und das Prinzip war es wert, beibehalten zu werden, denn eine Schiebeverbindung lässt sich ohne Anleitung bedienen.</p>
+<p>Die Lösung bestand darin, die Fuge an die Plattenkante zu verlegen: Die halbe Materialstärke, 8 der 16 mm, wurde abgefräst, sodass ein L-förmiger Falz entstand. Das angrenzende Teil trägt den passenden Gegenfalz, sodass beide ineinandergreifen und bündig schließen. <strong>Der Falz ist selbst die Schiene.</strong> Ein Modul, das an sein Nachbarteil herangeführt wird, folgt dem L-Profil in seine Position und kann nur auf eine Weise sitzen; die Geometrie übernimmt die Ausrichtung, sodass niemand wissen muss, wie die Teile zusammengehören, um sie richtig zusammenzusetzen.</p>
+<div class="t-figure-grid">
+<figure class="t-figure">
+<img alt="Die gefräste Nut versagt: MDF reißt entlang der Nutwand" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/joint-failure.jpg"/>
+<figcaption>Der erste Versuch: MDF reißt entlang der Wand der gefrästen Nut.</figcaption>
+</figure>
+<figure class="t-figure">
+<img alt="Der L-förmige Falz, der die gescheiterte Nut ersetzte" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/joint-rebate.png"/>
+<figcaption>Der L-förmige Falz zum Führen und Fixieren: die Verbindung, die die gescheiterte Nut ersetzte.</figcaption>
+</figure>
+</div>
+<p>Im Verhältnis zur Bank selbst ist der Entwurf am direktesten. Das große gebogene Modul läuft auf Rollen, mit denen es sich entlang der Bank verschieben und dort platzieren lässt, wo die Nutzerin oder der Nutzer es möchte. Nichts wird an der Bank befestigt, nichts von ihr entfernt, und kein Werkzeug ist nötig. Das bestehende Element wird weder ersetzt noch beschädigt – und doch bestimmt nun die Person, die es benutzt, seine Konfiguration und damit die Anordnung der Körper, die es hervorbringt, und nicht mehr derjenige, der es ausgeschrieben hat.</p>
+<div class="t-figure-grid">
+<figure class="t-figure">
+<img alt="Bewegungsablauf: das gebogene Modul gleitet entlang der Bank" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/movement.png"/>
+<figcaption>Bewegungsablauf. Das gebogene Modul läuft auf Rollen und kann an jeder Stelle entlang der Bank platziert werden.</figcaption>
+</figure>
+<figure class="t-figure">
+<img alt="Verstauen: Module, die sich ineinanderschieben" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/storage.png"/>
+<figcaption>Verstauen. Bei Nichtgebrauch lassen sich die Module ineinander und an die Bank schieben.</figcaption>
+</figure>
+</div>
+<h3 class="t-sub">Fertigung</h3>
+<p>Die Module wurden aus 16-mm-MDF gebaut, zugeschnitten in Platten von 40 × 40 cm und 80 × 40 cm. In jede Platte wurde ein Schlitz als Griff geschnitten. Diese Öffnungen erfüllen zwei Funktionen zugleich: Sie erlauben es einer einzelnen Person, ein Modul anzuheben und zu tragen, und sie verkünden, noch bevor man sonst etwas über das Objekt versteht, dass es dazu gedacht ist, hochgehoben zu werden. <em>Ein fest installiertes Stadtmöbel hat keine Griffe. Ein Element, das welche hat, sagt bereits etwas über sich selbst.</em></p>
+<p>Das größte Bauteil ist das gebogene Modul, das drei Tetris-Teile aufnimmt, geformt durch Kerf-Bending (Sägeschnittbiegen). Der erste Versuch scheiterte – der eingeschnittene Abschnitt war kürzer als die benötigte Spannweite –, der zweite, in korrekter Länge gefertigt, funktionierte problemlos. Der Unterschied zwischen beiden liegt nicht in der Methode, sondern im Maß – und genau so scheitert ein Fertigungsschritt am häufigsten.</p>
+<div class="t-figure-grid">
+<figure class="t-figure">
+<img alt="MDF-Platten 80 x 40 cm mit ausgeschnittenen Griffen" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/fabrication-panels.jpg"/>
+<figcaption>MDF-Platten von 80 × 40 cm mit in jede Fläche geschnittenen Griffen.</figcaption>
+</figure>
+<figure class="t-figure">
+<img alt="Zwei gebaute Module, über die Schiene verbunden" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/fabrication-modules.jpg"/>
+<figcaption>Zwei gebaute Module, über die Schiene miteinander verbunden.</figcaption>
+</figure>
+<figure class="t-figure">
+<img alt="Gescheitertes und neu gefertigtes gebogenes Modul, geformt durch Kerf-Bending" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/curved-module.jpg"/>
+<figcaption>(Links) gescheitertes gebogenes Modul, (rechts) neu gefertigtes Modul. Kerf-Bending in korrekter Spannweite.</figcaption>
+</figure>
+</div>
+<h3 class="t-sub">Elektronik und Interaktion</h3>
+<p>Jedes Modul hat seine eigene Stromversorgung und sein eigenes Verhalten. Zwischen den Modulen gibt es keine Kabel, und nichts hängt am Stromnetz – eine Anforderung des Entwurfs, keine Bequemlichkeit: Ein Plug-in-Element, das von einer festen Stromquelle abhängt, ist nichts mehr, was eine Person aufheben und an beliebiger Stelle wieder abstellen kann.</p>
+<p>Der Strom kommt aus zwei 18650-Lithiumzellen, die eine eigens gebaute Platine mit Spannungsregler und Lademodul speisen und geregelte 5 V liefern. Von den drei gebauten Modulen wurden zwei für Klang und eines für Licht konfiguriert.</p>
+<p>Die Schaltlogik ist der bedeutungsvollste Teil des elektronischen Systems. Ich wollte nicht, dass die Module dauerhaft laufen; sie sollten sich <em>im Moment der Verbindung</em> einschalten, damit die Nutzer eine Reaktion auf etwas erhalten, das sie gerade getan haben. Jedes Modul enthält einen Magneten und einen Hall-Sensor und schaltet sich nur ein, wenn sein Sensor den Magneten eines angrenzenden Teils erkennt. Es gibt keinen Schalter, keinen Knopf und keinen Timer.</p>
+<blockquote class="t-quote">Ein einzeln stehendes Modul tut überhaupt nichts. Erst wenn zwei Teile zusammengebracht werden, beginnt eines von ihnen zu reagieren – die elektronische Antwort ist keine Belohnung dafür, sich dem Objekt zu nähern, sondern dafür, es zu konfigurieren.</blockquote>
+<div class="t-specs">
+<span class="refs-label">TECHNISCHE ÜBERSICHT</span>
+<dl>
+<div><dt>Rastermaß</dt><dd>40 × 40 cm, bestimmt durch die 40 cm Unterkantenhöhe der Bank</dd></div>
+<div><dt>Material</dt><dd>16 mm MDF; sägeschnittgebogenes Sperrholz für das gebogene Modul</dd></div>
+<div><dt>Verbindung</dt><dd>8 mm L-Falz, Überblattung; M5-Schrauben und Winkel zur Fixierung</dd></div>
+<div><dt>Führungen</dt><dd>3D-gedruckt aus Carbonfaser-PETG und ABS für UV-Beständigkeit</dd></div>
+<div><dt>Stromversorgung</dt><dd>2 × 18650 Li-Ion pro Modul, geregelt auf 5 V; kein Netzstrom, keine Verkabelung zwischen Modulen</dd></div>
+<div><dt>Steuerung</dt><dd>Arduino + Hall-Sensor und Magnet; schaltet nur bei Verbindung ein</dd></div>
+<div><dt>Ausgabe</dt><dd>2 × Klang (DFPlayer Mini + Verstärker), 1 × Licht (adressierbarer LED-Streifen)</dd></div>
+<div><dt>Oberfläche</dt><dd>Zwei Schichten 2-in-1-Grund- und Decklack, weiß, danach Farbe und Grafik</dd></div>
+</dl>
+</div>
+<div class="t-figure-grid">
+<figure class="t-figure">
+<img alt="Die beleuchteten Module vor Ort nach Einbruch der Dunkelheit" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/led-night.jpg"/>
+<figcaption>Die beleuchteten Module vor Ort nach Einbruch der Dunkelheit.</figcaption>
+</figure>
+<figure class="t-figure">
+<img alt="Hall-Sensor, Spannungsreglermodul und komplette Elektronik" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/electronics.jpg"/>
+<figcaption>(Links) Hall-Sensor und Magnet, (Mitte) Spannungsreglermodul, (rechts) die gesamte Elektronik des ersten Moduls.</figcaption>
+</figure>
+</div>
+<figure class="t-figure t-figure-mid">
+<img alt="Der fünfstufige Aufbauablauf" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/assembly-sequence.png"/>
+<figcaption>Der Aufbauablauf. Jeder Zwischenzustand ist selbst eine nutzbare Anordnung und kein unfertiger Zustand – es gibt keine privilegierte Endform und keine richtige Anzahl von Teilen.</figcaption>
+</figure>
+</section>
+<!-- ============ 08 SAHA ============ -->
+<section class="t-section" id="findings">
+<h2><span class="t-num">08</span> Erprobung &amp; Ergebnisse</h2>
+<p>Die Struktur wurde während der <strong>summaery2026</strong> getestet, der Jahresausstellung der Bauhaus-Universität Weimar. Die festgehaltenen Beobachtungen sind informell: Es gab kein formales Protokoll, es wurden keine Teilnehmenden rekrutiert, und nichts wurde gemessen. Auf die Modulflächen wurden Pfeile gemalt und die Steckpunkte farbig hervorgehoben, doch vor Ort gab es weder schriftliche Anleitungen noch Diagramme oder Erklärungen.</p>
+<figure class="t-figure t-figure-wide">
+<img alt="Die Struktur in Benutzung während der summaery2026" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/deployment.jpg"/>
+<figcaption>Die Struktur in Benutzung während der summaery2026. Schräg zur Bank gestellte Module brachten die Menschen dazu, einander zugewandt zu sitzen statt nebeneinander nach außen.</figcaption>
+</figure>
+<div class="t-findings">
+<div class="finding">
+<span class="f-num">01</span>
+<p><strong>Der Ort funktionierte.</strong> Niemand kam eigens wegen der Plug-in-Bank. Sie stand an einem Weg, den die Menschen ohnehin gingen, und wer ihr begegnete, tat dies, während er eigentlich etwas anderes tat – die Abgrenzung dieser Arbeit vom Fun Palace bewährte sich in der Praxis.</p>
+</div>
+<div class="finding">
+<span class="f-num">02</span>
+<p><strong>Die Sitzordnung veränderte sich.</strong> Weil die Module schräg auf die Bank trafen, saßen die Menschen einander zugewandt statt nach außen. Mehrere beschrieben die Wirkung ungefragt als „Conversation Pit“ und sagten, sie hätten es genossen, so zu sitzen.</p>
+</div>
+<div class="finding">
+<span class="f-num">03</span>
+<p><strong>Kinder und Erwachsene verhielten sich unterschiedlich.</strong> Kinder näherten sich ohne Zögern, krochen in den Tunnel unter den Modulen, kletterten darauf und spielten darum herum. Erwachsene schauten, warteten und fragten in vielen Fällen, ob sie das dürften.</p>
+</div>
+</div>
+<figure class="t-figure t-figure-wide">
+<img alt="Neugierige Kinder an der Struktur, summaery2026" class="zoomable" decoding="async" loading="lazy" src="../Images/Thesis/children.jpg"/>
+<figcaption>Neugierige Kinder an der Struktur, summaery2026. Die Kinder hatten noch nicht gelernt, dass man für ein unbekanntes Objekt im öffentlichen Raum eine Erlaubnis braucht, bevor man es anfassen darf. Die Erwachsenen schon.</figcaption>
+</figure>
+<h3 class="t-sub">Zwei Ergebnisse gelten als Misserfolge</h3>
+<p>Manche Besucher lasen die Struktur als Kunstwerk und behandelten sie als etwas zum Anschauen statt zum Benutzen. Das ist genau das Scheitern, das im zuvor formulierten Gestaltungsprinzip vorhergesagt wurde: Eine zu bestimmte Veränderung verwandelt das Objekt in eine Installation, die man betrachtet. Da ich dieses Risiko im Voraus benannt habe, wäre es unredlich, nicht festzuhalten, dass es eingetreten ist. Eine verwandte, kleinere Variante desselben Problems: Mehrere Personen setzten sich nicht, weil die Farbe nass aussah – die Oberfläche wirkt als Signifikant, unabhängig davon, was die Grafik sagt.</p>
+<p>Der zweite Misserfolg wiegt schwerer, weil er die zentrale These betrifft. Während der gesamten Ausstellung <strong>versuchte niemand, die Struktur zusammenzubauen, auseinanderzunehmen oder neu zu konfigurieren.</strong> Die Modularität, für die das ganze System existiert, wurde von keinem Nutzer in Anspruch genommen. Der Grund ist nicht rätselhaft: Auf Nachfrage sagten die Leute, sie hätten nicht gewusst, dass eine Neukonfiguration möglich sei, und nichts habe es ihnen gesagt. Das ist genau Normans Unterscheidung zwischen Affordanz und Signifikant. Die Struktur <em>ermöglichte</em> die Neukonfiguration; was ihr fehlte, war ein Hinweis darauf, dass man es tun darf. Die These wurde durch den Test nicht widerlegt – sie wurde gar nicht getestet.</p>
+</section>
+<!-- ============ 09 SONUÇ ============ -->
+<section class="t-section" id="conclusion">
+<h2><span class="t-num">09</span> Fazit</h2>
+<p>Die Antwort, die diese Arbeit entwickelt hat, lautet: Beide Fragen führen über den Rhythmus. Der öffentliche Raum bringt Bürger nicht hervor, indem er ihnen Anweisungen gibt, sondern indem er die Rhythmen schreibt, in denen sie leben – und jede Intervention, die diesen Bürgern Handlungsmacht zurückgeben will, muss auf dieser Ebene ansetzen und nicht auf der Ebene des Ereignisses.</p>
+<p>Der Prototyp hat gezeigt, dass Ort, Szenario und Instrument richtig gewählt waren. Die Bank war das richtige Objekt: gewöhnlich genug, um unsichtbar zu sein, öffentlich genug, um geteilt zu werden, und klein genug, um von einer Person ohne Erlaubnis verändert zu werden. Das Ziel, eine Sitzordnung statt einer Attraktion zu schaffen, war das richtige Ziel – und es funktionierte.</p>
+<p>Den deutlichsten Beleg für die zugrunde liegende Hypothese lieferten die Kinder. Sie näherten sich ohne Zögern und erzeugten genau die ungeplante, unkuratierte Interaktion, für die der gesamte Entwurf existiert. Das ist kein kleines Ergebnis: Es zeigt, dass das Objekt hervorbringen konnte, wofür es entworfen wurde, und dass das Hindernis woanders lag.</p>
+<p>Das Hindernis lag im Entwurf. Die Struktur ist technisch einfach und ihre Interaktion begrenzt. Schwerer wiegt, dass das Objekt echte Nutzungsfehler enthält. Beim Versuch zu signalisieren, dass es interaktiv ist, habe ich mehr Farbe und mehr grafische Markierungen eingesetzt als nötig, und das Ergebnis hat es womöglich über die Grenze geschoben, die ich im Voraus benannt hatte. <em>Das Scheitern hatte ich vor dem Bau benannt – und habe es trotzdem gebaut.</em></p>
+<blockquote class="t-quote">Was die Arbeit hervorgebracht hat, ist eine Richtung, für die Belege sprechen, kein Beweis.</blockquote>
+<p>Zwei Einschränkungen stehen zwischen diesem Entwurf und einem echten Einsatz, und sie sollten klar benannt werden, weil diese Arbeit sie nicht gelöst hat. Ein unbeaufsichtigt im öffentlichen Raum platziertes Objekt ist Diebstahl und Beschädigung ausgesetzt. Und MDF, Akkus und gedruckter Kunststoff eignen sich für einen Prototyp, nicht aber für Stadtmobiliar, das Wetter und jahrelanger Nutzung standhalten soll. Jede ernsthafte Version müsste bei Materialien und einem Wartungsmodell beginnen, nicht bei der Form.</p>
+<p>Der Beitrag dieser Arbeit ist also kein fertiges Objekt, sondern eine Lesart. Die psychorhythmische Analyse geht davon aus, dass die Elemente des öffentlichen Raums über Rhythmus statt über Anweisung auf uns wirken, dass diese Rhythmen unterhalb der Ebene bewusster Entscheidungen Gewohnheiten und Persönlichkeiten formen und dass eine Intervention, die sie unterbrechen will, innerhalb des bestehenden Rhythmus arbeiten muss, statt eine Alternative daneben zu errichten. Die Plug-in-Bank ist ein Argument für diese These, formuliert in Material statt in Text – ein unvollständiges Argument, aber eines, dessen Misserfolge ebenso aufschlussreich sind wie seine Erfolge.</p>
+<div class="t-refs">
+<span class="refs-label">WICHTIGE QUELLEN</span>
+<ul>
+<li>Norman, Don. <em>The Design of Everyday Things</em>. Rev. and exp. ed. New York: Basic Books, 2013.</li>
+<li>Lefebvre, Henri. <em>Rhythmanalysis: Space, Time and Everyday Life</em>.</li>
+<li>Huizinga, Johan. <em>Homo Ludens: A Study of the Play-Element in Culture</em>.</li>
+<li>Carse, James P. <em>Finite and Infinite Games</em>.</li>
+<li>Habermas, Jürgen. <em>The Structural Transformation of the Public Sphere</em>.</li>
+<li>Tati, Jacques, dir. <em>Mon Oncle</em>. 1958.</li>
+</ul>
+</div>
+</section>
+</div><!-- /thesis-content -->
+</div><!-- /thesis-body -->
+</main>
+<footer class="project-footer">
+<a class="footer-link" href="index.html">&lt;- ZURÜCK_ZUM_START</a>
+<a class="footer-link" href="https://parametric-architecture.com/author/holymelee/" rel="noopener" target="_blank">FORSCHUNGSARTIKEL -&gt;</a>
+</footer>
+<div class="lightbox" id="lightbox">
+<span class="lightbox-close" id="lightbox-close">×</span>
+<img alt="Vergrößertes Bild" class="lightbox-content" id="lightbox-content" src=""/>
+</div>
+<script>
+        window.addEventListener('load', () => {
+            const overlay = document.querySelector('.page-transition-overlay');
+            if (overlay) setTimeout(() => overlay.classList.add('reveal-x'), 50);
+        });
+
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted || (window.performance && window.performance.navigation.type === 2)) {
+                const overlay = document.querySelector('.page-transition-overlay');
+                if (overlay) {
+                    overlay.classList.remove('cover-x', 'cover-y');
+                    overlay.classList.add('reveal-x');
+                }
+            }
+        });
+
+        document.querySelectorAll('a:not([target="_blank"])').forEach(link => {
+            link.addEventListener('click', function (e) {
+                const targetUrl = this.getAttribute('href');
+                if (!targetUrl || targetUrl.charAt(0) === '#') return;   // içindekiler linkleri hariç
+
+                e.preventDefault();
+                const overlay = document.querySelector('.page-transition-overlay');
+                if (overlay) {
+                    overlay.className = 'page-transition-overlay bg-black';
+                    if (targetUrl.includes('cv.html')) {
+                        overlay.classList.add('origin-bottom', 'reveal-y');
+                        setTimeout(() => overlay.classList.replace('reveal-y', 'cover-y'), 10);
+                    } else if (targetUrl.includes('index.html')) {
+                        overlay.classList.add('origin-top', 'reveal-y');
+                        setTimeout(() => overlay.classList.replace('reveal-y', 'cover-y'), 10);
+                    } else {
+                        overlay.classList.add('origin-left', 'reveal-x');
+                        setTimeout(() => overlay.classList.replace('reveal-x', 'cover-x'), 10);
+                    }
+                }
+                setTimeout(() => { window.location.href = targetUrl; }, window.__transitionDelay());
+            });
+        });
+
+        // İçindekiler: okunan bölümü işaretle
+        (function () {
+            var links = document.querySelectorAll('.thesis-toc a[href^="#"]');
+            var secs = document.querySelectorAll('.t-section');
+            if (!('IntersectionObserver' in window) || !secs.length) return;
+
+            var obs = new IntersectionObserver(function (entries) {
+                entries.forEach(function (en) {
+                    if (!en.isIntersecting) return;
+                    links.forEach(function (a) {
+                        a.classList.toggle('current',
+                            a.getAttribute('href') === '#' + en.target.id);
+                    });
+                });
+            }, { rootMargin: '-45% 0px -50% 0px' });
+
+            secs.forEach(function (s) { obs.observe(s); });
+
+            links.forEach(function (a) {
+                a.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    var t = document.querySelector(a.getAttribute('href'));
+                    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
