@@ -1,0 +1,409 @@
+:root {
+    --c-wht: #ffffff;
+    --c-blk: #111111;
+    --c-pur: #8a2be2;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.logo-link.dynamic-logo-container {
+    height: 70px;
+    width: auto;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    border: none;
+    padding: 0;
+    overflow: visible;
+}
+
+.dynamic-logo-svg {
+    height: 100%;
+    width: auto;
+    overflow: visible;
+}
+
+.triangle-group {
+    transform-origin: 50% 50%;
+    transition: transform 1s ease;
+}
+
+.triangle {
+    fill: var(--c-blk); 
+    stroke: var(--c-blk); 
+    stroke-width: 1; 
+    transition: all 0.6s cubic-bezier(0.77, 0, 0.175, 1); 
+    transform-box: fill-box; 
+}
+
+.triangle-1 { transform-origin: 50% 66.5%; } 
+.triangle-2 { transform-origin: 50% 66.5%; } 
+.triangle-3 { transform-origin: 50% 66.5%; } 
+
+.logo-link.dynamic-logo-container:hover .triangle {
+    fill: var(--c-pur); 
+    stroke: var(--c-pur); 
+    transform: scale(1.2) rotate(360deg); 
+}
+
+.logo-link.dynamic-logo-container:hover .triangle-group {
+    transform: rotate(-180deg);
+}
+body {
+    font-family: 'Cabin', sans-serif;
+    font-weight: 400; 
+    background-color: var(--c-wht);
+    color: var(--c-blk);
+    overflow: hidden;
+}
+
+.bg-black { background-color: var(--c-blk); }
+
+.page-transition-overlay {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw; height: 100vh;
+    z-index: 9999;
+    transition: transform 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+    pointer-events: none;
+}
+
+.origin-left { transform-origin: left; }
+.origin-right { transform-origin: right; }
+.origin-top { transform-origin: top; }
+.origin-bottom { transform-origin: bottom; }
+
+.reveal-x { transform: scaleX(0); }
+.reveal-y { transform: scaleY(0); }
+.cover-x { transform: scaleX(1); }
+.cover-y { transform: scaleY(1); }
+
+.wireframe-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--c-blk);
+    background-color: var(--c-wht);
+    z-index: 1000;
+}
+
+.logo-link {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.nav-logo { height: 30px; width: auto; }
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    text-decoration: none;
+    color: var(--c-blk);
+    border-left: 2px solid var(--c-blk);
+    font-size: 0.9rem;
+    font-weight: 500; 
+    text-transform: uppercase;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-group { display: flex; }
+.nav-group .nav-item:first-child { border-left: 2px solid var(--c-blk); }
+.brand { border-left: none; border-right: 2px solid var(--c-blk); font-weight: 700; gap: 10px; } 
+
+.brand:hover { background-color: var(--c-blk); color: var(--c-wht); }
+.nav-arch:hover, .nav-arch.active { background-color: var(--c-blk); color: var(--c-wht); }
+.nav-media:hover, .nav-media.active { background-color: var(--c-blk); color: var(--c-wht); }
+.nav-articles:hover, .nav-articles.active { background-color: var(--c-blk); color: var(--c-wht); }
+
+.composition-canvas {
+    position: relative;
+    width: 100vw;
+    height: calc(100vh - 60px);
+    margin-top: 60px;
+}
+
+.ornament {
+    position: absolute;
+    z-index: 1;
+    opacity: 0.9;
+}
+
+.tri-1 {
+    top: 15%; left: 40%;
+    width: 0; height: 0;
+    border-left: 30px solid transparent;
+    border-right: 30px solid transparent;
+    border-bottom: 50px solid transparent;
+    border-bottom-color: var(--c-blk);
+    background-color: transparent !important;
+    transform: rotate(25deg);
+}
+
+.tri-2 {
+    bottom: 20%; left: 15%;
+    width: 0; height: 0;
+    border-left: 40px solid transparent;
+    border-bottom: 40px solid var(--c-pur);
+    background-color: transparent !important;
+    transform: rotate(-15deg);
+}
+
+.tri-3 {
+    top: 10%; right: 20%;
+    width: 0; height: 0;
+    border-top: 60px solid var(--c-blk);
+    border-right: 60px solid transparent;
+    background-color: transparent !important;
+}
+
+.project-block {
+    position: absolute;
+    display: flex;
+    text-decoration: none;
+    color: var(--c-wht);
+    transition: top 0.4s ease, left 0.4s ease, width 0.4s ease, height 0.4s ease, box-shadow 0.4s ease;
+    border: 2px solid var(--c-blk);
+    overflow: hidden; 
+}
+.project-img {
+    position: absolute;
+    top: 0; left: 0; 
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.15; /* Görsel başlangıçta çok silik, arka plan rengi hakim */
+    mix-blend-mode: luminosity; /* Siyah arka planda bile görselin hatlarını korur */
+    transition: opacity 0.5s ease, transform 0.5s ease, mix-blend-mode 0s;
+    z-index: 1; /* Metinlerin (z-index: 50) altında kalması için */
+}
+
+/* Hover durumunda görselin asıl rengiyle ve parlak olarak ortaya çıkması */
+.project-block:hover .project-img { 
+    opacity: 0.9; /* Görünürlüğü artır */
+    mix-blend-mode: normal; /* Kendi renklerine dön */
+    transform: scale(1.05); /* Hafifçe büyüt */
+}
+
+/* 1. Kapsayıcı kutuyu en öne çıkar */
+.project-block:hover {
+    z-index: 999 !important; 
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+
+/* 2. Görselin efektlerini düzenle */
+.project-block:hover .project-img { 
+    opacity: 1; 
+    mix-blend-mode: normal;
+    transform: scale(1.1);
+}
+/* Yeni 7 Proje Koordinatları
+   Not: p3'ün boyu ve p6'nın genişliği, proje adlarının komşu
+   bloğun altında kalmaması için ayarlandı (03 ODYSSEY ve
+   06 AURA ISTANBUL yazıları önceden görünmüyordu). */
+.p1 { top: 15%; left: 8%; width: 10%; height: 70%; z-index: 10; }
+.p2 { top: 50%; left: 5%; width: 35%; height: 16%; z-index: 20; }
+.p3 { top: 5%; left: 30%; width: 10%; height: 42%; z-index: 15; }
+.p4 { top: 25%; left: 35%; width: 35%; height: 16%; z-index: 25; }
+.p5 { top: 40%; left: 55%; width: 10%; height: 50%; z-index: 5; }
+.p6 { top: 70%; left: 50%; width: 28%; height: 16%; z-index: 30; }
+.p7 { top: 10%; left: 80%; width: 10%; height: 75%; z-index: 35; }
+
+/* Hover Expansion Logic */
+.p1:hover { top: 0 !important; height: 100% !important; left: 6% !important; width: 14% !important; }
+.p3:hover { top: 0 !important; height: 100% !important; left: 28% !important; width: 14% !important; }
+.p5:hover { top: 0 !important; height: 100% !important; left: 53% !important; width: 14% !important; }
+.p7:hover { top: 0 !important; height: 100% !important; left: 78% !important; width: 14% !important; }
+
+.p2:hover { left: 0 !important; width: 100% !important; top: 48% !important; height: 20% !important; }
+.p4:hover { left: 0 !important; width: 100% !important; top: 23% !important; height: 20% !important; }
+.p6:hover { left: 0 !important; width: 100% !important; top: 68% !important; height: 20% !important; }
+
+.bg-white { background-color: var(--c-wht); }
+.bg-purple { background-color: var(--c-pur); }
+.bg-black { background-color: var(--c-blk); }
+
+.text-black { color: var(--c-blk); }
+.text-white { color: var(--c-wht); }
+.border-black { border-color: var(--c-blk) !important; }
+
+.p-num {
+    position: absolute;
+    top: 10px; left: 10px;
+    font-size: 0.8rem;
+    font-weight: 700; 
+    padding: 3px 6px;
+    border: 1px solid currentColor;
+    z-index: 50;
+    background-color: transparent;
+}
+
+.p-name {
+    position: absolute;
+    bottom: 10px; right: 10px;
+    font-size: 1rem;
+    text-transform: uppercase;
+    font-weight: 700; 
+    letter-spacing: 1px;
+    z-index: 50;
+    padding: 3px 6px;
+    border: 1px solid transparent;
+}
+
+
+
+.project-block:hover .project-img { 
+    opacity: 0.5; 
+    transform: scale(1.1);
+}
+
+/* Masaüstünde alt başlıklar gizli — kompozisyonun sadeliği bozulmasın */
+.p-sub { display: none; }
+
+/* Kompozisyon içinde gezinme ipucu (sadece masaüstü) */
+.canvas-hint {
+    position: absolute;
+    bottom: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.35;
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* ============================================================
+   MOBİL  (<= 900px)
+   Masaüstündeki dağınık kompozisyon telefonda okunamıyordu
+   (kutular 35px genişliğe düşüp üst üste biniyordu).
+   Telefonda aynı renk ritmi korunarak dikey kart listesine
+   dönüşür. Masaüstü düzeni hiç değişmez.
+   ============================================================ */
+@media (max-width: 900px) {
+
+    body { overflow: auto; }
+
+    .composition-canvas {
+        position: static;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        padding: 0 0 40px 0;
+    }
+
+    /* Dekoratif üçgenler kartların üstüne binmesin */
+    .ornament, .canvas-hint { display: none; }
+
+    .project-block {
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: 124px;
+        border: none !important;
+        border-bottom: 1px solid var(--c-blk) !important;
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center;
+        padding: 22px 20px 22px 66px;
+        box-shadow: none !important;
+        transition: none;
+    }
+
+    /* Hover'a bağlı büyüme/kayma mobilde tamamen kapalı */
+    .project-block:hover,
+    .p1:hover, .p2:hover, .p3:hover, .p4:hover,
+    .p5:hover, .p6:hover, .p7:hover {
+        top: auto !important;
+        left: auto !important;
+        width: 100% !important;
+        height: auto !important;
+        z-index: auto !important;
+        box-shadow: none !important;
+    }
+
+    /* Kapak görseli kartın arkasında, okunabilirliği bozmadan */
+    .project-img {
+        opacity: 0.30 !important;
+        mix-blend-mode: normal !important;
+        transform: none !important;
+        transition: none !important;
+    }
+    .project-block:hover .project-img { opacity: 0.30 !important; transform: none !important; }
+
+    /* Beyaz kartlarda görsel biraz daha soluk dursun */
+    .project-block.bg-white .project-img { opacity: 0.22 !important; }
+
+    /* Numara: sol kenarda sabit bir sütun */
+    .p-num {
+        position: absolute;
+        top: 50%;
+        left: 18px;
+        transform: translateY(-50%);
+        font-size: 0.95rem;
+        padding: 6px 8px;
+        border: 1px solid currentColor;
+        opacity: 0.9;
+    }
+
+    .p-name {
+        position: static;
+        font-size: 1.15rem;
+        letter-spacing: 0;
+        padding: 0;
+        border: none;
+        z-index: 50;
+        line-height: 1.15;
+    }
+
+    .p-sub {
+        display: block;
+        position: static;
+        z-index: 50;
+        margin-top: 6px;
+        font-size: 0.68rem;
+        font-weight: 400;
+        letter-spacing: 0.5px;
+        opacity: 0.75;
+        line-height: 1.35;
+    }
+
+    /* Dokunma geri bildirimi */
+    .project-block:active { filter: brightness(1.25); }
+    .project-block:active .project-img { opacity: 0.5 !important; }
+
+    /* Listenin başında ne olduğunu söyleyen başlık */
+    .composition-canvas::before {
+        content: "ARCHITECTURE / 07 PROJECTS";
+        display: block;
+        padding: 20px;
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        border-bottom: 1px solid var(--c-blk);
+        opacity: 0.5;
+    }
+}
